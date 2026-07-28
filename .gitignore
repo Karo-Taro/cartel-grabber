@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Виртуальные окружения
+venv/
+.venv/
+env/
+
+# Данные приложения
+downloads/
+outputs/
+*.db
+*.sqlite3
+config.local.json
+
+# Артефакты загрузки
+*.part
+*.ytdl
+*.temp.*
+cookies.txt
+
+# Редакторы / ОС
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store

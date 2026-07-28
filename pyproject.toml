@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cartel-grabber"
+version = "0.1.0"
+description = "Desktop-загрузчик видео и аудио на базе yt-dlp: очередь, пресеты качества, история, интерфейс на Qt"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Karo-Taro" }]
+keywords = ["video", "downloader", "yt-dlp", "ffmpeg", "qt", "pyside6"]
+classifiers = [
+    "Environment :: Win32 (MS Windows)",
+    "Environment :: X11 Applications :: Qt",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = [
+    "yt-dlp>=2025.1.15",
+]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.7"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+cartel-grabber = "cartel_grabber.cli:main"
+
+[project.gui-scripts]
+cartel-grabber-gui = "cartel_grabber.gui:launch"
+
+[project.urls]
+Homepage = "https://github.com/Karo-Taro/cartel-grabber"
+Issues = "https://github.com/Karo-Taro/cartel-grabber/issues"
+
+[tool.setuptools.packages.find]
+include = ["cartel_grabber*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
